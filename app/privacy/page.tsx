@@ -1,17 +1,6 @@
-import { site } from "@/lib/site";
+import { RichText } from "@/components/rich-text";
+import { getSite } from "@/lib/content";
 export const metadata = { title: "개인정보 처리방침" };
-export default function Privacy() {
-  return (
-    <div className="page narrow prose">
-      <h1>개인정보 처리방침</h1>
-      <p className="notice">아직 초안이에요. 정식으로 문을 열기 전에 내용을 확정합니다.</p>
-      <h2>받는 정보와 쓰는 곳</h2>
-      <p>회원가입 때 이메일, 비밀번호, 별명, 이름을 받고, 원하시면 전화번호도 받습니다. 회원 확인, 게시판 운영, 필요한 연락에만 씁니다.</p>
-      <h2>보관 기간</h2><p>탈퇴할 때까지 보관하고, 탈퇴하면 지웁니다. 쓰신 글도 함께 지워집니다.</p>
-      <h2>누가 볼 수 있나요</h2><p>별명과 글은 누구나 볼 수 있습니다. 이름, 전화번호, 이메일은 본인과 운영자만 봅니다. 비밀번호는 암호화되어 운영자도 볼 수 없습니다.</p>
-      <h2>맡겨 두는 곳</h2><p>회원 정보와 글은 Supabase의 서울 지역 서버에 저장합니다.</p>
-      <h2>만 14세 미만</h2><p>보호자 동의가 필요하므로 온라인으로 가입할 수 없습니다. 전화로 문의해 주세요.</p>
-      <h2>고치거나 탈퇴하려면</h2><p><a href={`tel:${site.phone}`}>{site.phone}</a>으로 전화해 주시면 본인 확인 후 처리합니다.</p>
-    </div>
-  );
+export default async function Privacy() {
+  return <div className="page narrow"><h1>개인정보 처리방침</h1><RichText text={(await getSite()).privacy} /></div>;
 }

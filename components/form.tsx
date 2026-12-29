@@ -3,15 +3,15 @@ import { useActionState, useRef, type ReactNode } from "react";
 import { useFormStatus } from "react-dom";
 import Link from "next/link";
 import { login, signup, type FormState } from "@/app/auth-actions";
-import { createPost, deletePost, updatePost } from "@/app/community/actions";
+import { createPost, updatePost } from "@/app/community/actions";
 import type { Board } from "@/lib/site";
 
-function Submit({ children, className = "btn primary wide" }: { children: ReactNode; className?: string }) {
+export function Submit({ children, className = "btn primary wide" }: { children: ReactNode; className?: string }) {
   const { pending } = useFormStatus();
   return <button className={className} disabled={pending}>{pending ? "잠시만요…" : children}</button>;
 }
 
-function Alert({ state }: { state: FormState }) {
+export function Alert({ state }: { state: FormState }) {
   const count = Object.keys(state.errors ?? {}).length;
   const message = state.message ?? (count ? `빠뜨리거나 고칠 곳이 ${count}군데 있어요. 빨간 글씨를 확인해 주세요.` : "");
   return <div role="alert" className={message ? "alert" : undefined}>{message}</div>;
@@ -19,9 +19,9 @@ function Alert({ state }: { state: FormState }) {
 
 type FieldProps = {
   state: FormState; name: string; label: string; hint?: string; type?: string; optional?: boolean;
-  autoComplete?: string; multiline?: boolean; maxLength?: number; inputMode?: "email" | "tel"; initial?: string;
+  autoComplete?: string; multiline?: boolean; rows?: number; maxLength?: number; inputMode?: "email" | "tel"; initial?: string;
 };
-function Field({ state, name, label, hint, type = "text", optional, multiline, initial, ...rest }: FieldProps) {
+export function Field({ state, name, label, hint, type = "text", optional, multiline, rows = 9, initial, ...rest }: FieldProps) {
   const error = state.errors?.[name];
   const describedBy = [hint && `${name}-hint`, error && `${name}-error`].filter(Boolean).join(" ") || undefined;
   const props = {
@@ -32,7 +32,7 @@ function Field({ state, name, label, hint, type = "text", optional, multiline, i
     <div className="field">
       <label htmlFor={name}>{label}{optional && <span className="optional"> (선택)</span>}</label>
       {hint && <p id={`${name}-hint`} className="hint">{hint}</p>}
-      {multiline ? <textarea rows={9} {...props} /> : <input type={type} {...props} />}
+      {multiline ? <textarea rows={rows} {...props} /> : <input type={type} {...props} />}
       {error && <p id={`${name}-error`} className="error">{error}</p>}
     </div>
   );
@@ -121,15 +121,17 @@ export function PostForm({ board, post }: { board: Board; post?: Initial }) {
   );
 }
 
-export function DeleteButton({ id }: { id: number }) {
+type DeleteProps = { id: number; title: string; action: (state: FormState, form: FormData) => Promise<FormState> };
+/** 화면 안 확인창을 거쳐 지운다 */
+export function DeleteButton({ id, title, action: remove }: DeleteProps) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const [state, action] = useActionState(deletePost, {});
+  const [state, action] = useActionState(remove, {});
   return (
     <>
       <button type="button" className="btn danger-text" onClick={() => dialog.current?.showModal()}>삭제</button>
-      <dialog ref={dialog} aria-labelledby="delete-title">
-        <h2 id="delete-title">이 글을 지울까요?</h2>
-        <p>지운 글은 되돌릴 수 없어요.</p>
+      <dialog ref={dialog} aria-labelledby={`delete-${id}`}>
+        <h2 id={`delete-${id}`}>{title}</h2>
+        <p>지우면 되돌릴 수 없어요.</p>
         <Alert state={state} />
         <form action={action} className="row">
           <input type="hidden" name="id" value={id} />

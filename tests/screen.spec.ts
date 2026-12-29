@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const paths = ["/", "/about", "/programs", "/community", "/community?board=visit", "/signup", "/login", "/donate", "/privacy", "/notices", "/archive"];
+const paths = ["/", "/about", "/programs", "/programs/care", "/community", "/community?board=visit", "/signup", "/login", "/donate", "/privacy", "/notices", "/archive"];
 for (const width of [360, 768, 900, 1280]) {
   for (const size of ["normal", "large"]) {
     test(`화면 ${width}px ${size}`, async ({ page }) => {

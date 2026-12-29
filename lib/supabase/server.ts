@@ -35,5 +35,5 @@ export const getMe = cache(async (): Promise<Me | null> => {
     supabase.from("members").select("status, role").eq("id", id).maybeSingle(),
   ]);
   if (!profile || !member) return null;
-  return { id, nickname: profile.nickname, status: member.status, isAdmin: member.role === "admin" };
+  return { id, nickname: profile.nickname, status: member.status, isAdmin: member.role === "admin" && member.status === "approved" };
 });

@@ -55,13 +55,15 @@ ul { list-style: none; margin: 0; padding: 0; }
 .row { display: flex; gap: 12px; flex-wrap: wrap; }
 
 .programs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.2rem), 1fr)); gap: 12px; }
-.programs li { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: grid; gap: 10px; align-content: start; }
+.programs li { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+.programs li > a { height: 100%; padding: 16px; display: grid; gap: 10px; align-content: start; color: var(--ink); text-decoration: none; border-radius: 16px; }
+.programs li > a:hover strong { text-decoration: underline; text-underline-offset: 4px; }
 .programs strong { line-height: 1.4; }
 .programs .icon { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: var(--green-soft); color: var(--green); }
 .programs li:nth-child(3n + 2) .icon { background: var(--orange-soft); color: var(--orange); }
 .visit { background: var(--green-soft); border-radius: 16px; padding: 24px; }
 
-.board-tabs { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--line-strong); }
+.board-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(50%, 8rem), 1fr)); border-bottom: 1px solid var(--line-strong); }
 .board-tabs a { min-height: 52px; padding: 8px; display: grid; place-items: center; text-align: center; text-decoration: none; color: var(--ink); border-bottom: 4px solid transparent; }
 .board-tabs a[aria-current] { color: var(--green); font-weight: 700; border-color: var(--green); background: var(--green-soft); border-radius: 12px 12px 0 0; }
 .posts { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); }
@@ -114,7 +116,7 @@ html { scroll-padding-top: 80px; }
 .when { display: flex; gap: 8px; align-items: center; font-weight: 700; color: var(--green); } .when svg { flex: none; }
 .post-card.still:hover { border-color: var(--line); } .post-card.waiting, .post-card.waiting:hover { border: 1px dashed var(--line-strong); }
 .waiting strong, .waiting .when { font-weight: 400; color: var(--muted); }
-.programs li.all { padding: 0; background: var(--green); border-color: var(--green); }
+.programs li.all { background: var(--green); border-color: var(--green); }
 .programs .all a { height: 100%; min-height: 96px; padding: 16px; display: grid; align-content: center; color: #fff; font-weight: 700; text-decoration: none; line-height: 1.5; border-radius: 16px; }
 .programs .all a:hover { text-decoration: underline; }
 .who { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 24px; } .who .btn { justify-self: start; }
@@ -123,6 +125,14 @@ html { scroll-padding-top: 80px; }
 .about-head { background: var(--green); color: #fff; } .about-head > div { max-width: 1120px; margin: auto; padding: 32px 16px 40px; display: grid; gap: 12px; }
 .about-head h1 { font-size: clamp(2rem, 8vw, 3rem); line-height: 1.3; }
 .about-lead { font-family: var(--title); font-size: clamp(1.4rem, 5vw, 2rem); line-height: 1.6; max-width: 26em; word-break: keep-all; text-wrap: balance; }
+
+/* 관리자가 쓴 글과 관리자 화면 */
+.lines { white-space: pre-line; }
+.rich { display: grid; gap: 12px; } .rich h3 { font-family: var(--title); font-weight: 400; font-size: 1.12rem; margin: 12px 0 0; } .rich h3:first-child { margin-top: 0; }
+.reading { max-width: 720px; } .post-body > .rich { white-space: normal; }
+.place { display: flex; gap: 8px; align-items: center; } .place svg { flex: none; }
+.post-card.still .btn { justify-self: start; } .post-card.still .meta a { min-height: 48px; display: inline-flex; align-items: center; }
+.admin-card svg { color: var(--green); } .btn.start { justify-self: start; }
 
 @media (min-width: 900px) {
   .main-notice a { grid-template-columns: auto auto minmax(0, 1fr); } .main-notice svg { grid-row: auto; }

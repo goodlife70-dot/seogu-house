@@ -4,17 +4,18 @@ import { PostList } from "@/components/posts";
 import { ProgramCards } from "@/components/programs";
 import { Village } from "@/components/village";
 import { Visit } from "@/components/visit";
+import { getSite } from "@/lib/content";
 import { latestPosts } from "@/lib/posts";
 
 export default async function Home() {
-  const posts = await latestPosts();
+  const [site, posts] = await Promise.all([getSite(), latestPosts()]);
   return (
     <>
       <section className="hero">
         <div className="hero-in">
           <div className="hero-text">
-            <h1>동네 사람들이<br />만나고 나누는 집</h1>
-            <p>아이부터 어르신까지, 누구나 편하게 들러 주세요.</p>
+            <h1 className="lines">{site.hero_title}</h1>
+            <p>{site.hero_text}</p>
             <a className="btn light" href="#programs">프로그램 보기</a>
           </div>
           <div className="hero-art"><Village /></div>
@@ -38,7 +39,7 @@ export default async function Home() {
         </section>
         <section className="who">
           <h2>서구민중의집은 어떤 곳인가요?</h2>
-          <p>이웃이 만나 배우고, 나누고, 함께 돌보는 우리 동네 사랑방입니다.</p>
+          <p className="lines">{site.who_text}</p>
           <Link className="btn secondary" href="/about">단체소개 보기</Link>
         </section>
         <Visit />

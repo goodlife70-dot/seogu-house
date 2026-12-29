@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PenLine } from "lucide-react";
+import { Pager, toPage } from "@/components/pager";
 import { PostList } from "@/components/posts";
 import { listPosts } from "@/lib/posts";
 import { boards, toBoard, type Board } from "@/lib/site";
@@ -8,7 +9,7 @@ type Query = { board?: string; page?: string; welcome?: string; deleted?: string
 export default async function Community({ searchParams }: { searchParams: Promise<Query> }) {
   const q = await searchParams;
   const board = toBoard(q.board);
-  const page = Math.min(Math.max(Math.trunc(Number(q.page)) || 1, 1), 10000);
+  const page = toPage(q.page);
   const { posts, hasNext } = await listPosts(board, page);
   return (
     <div className="page">
@@ -21,12 +22,7 @@ export default async function Community({ searchParams }: { searchParams: Promis
       <div className="board-head"><p className="lead">{boards[board].intro}</p>
         <Link className="btn primary" href={`/community/new?board=${board}`}><PenLine aria-hidden size={20} />글쓰기</Link></div>
       {posts.length ? <PostList posts={posts} /> : <div className="empty"><strong>{page > 1 ? "더 볼 글이 없어요" : "아직 글이 없어요"}</strong><p>[글쓰기]를 눌러 첫 이야기를 들려주세요.</p></div>}
-      {(page > 1 || hasNext) && (
-        <nav className="pager" aria-label="쪽 이동">
-          {page > 1 ? <Link className="btn secondary" href={`/community?board=${board}&page=${page - 1}`}>새 글 쪽으로</Link> : <span />}
-          {hasNext && <Link className="btn secondary" href={`/community?board=${board}&page=${page + 1}`}>지난 글 보기</Link>}
-        </nav>
-      )}
+      <Pager page={page} hasNext={hasNext} base={`/community?board=${board}&`} />
     </div>
   );
 }

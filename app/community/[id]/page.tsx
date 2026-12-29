@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DeleteButton } from "@/components/form";
+import { deletePost } from "@/app/community/actions";
 import { Badges } from "@/components/posts";
 import { formatDate, getPost } from "@/lib/posts";
 import { boards } from "@/lib/site";
@@ -21,7 +22,7 @@ export default async function PostPage({ params }: Props) {
       {(mine || me?.isAdmin) && (
         <div className="row">
           {mine && <Link className="btn secondary" href={`/community/${post.id}/edit`}>수정</Link>}
-          <DeleteButton id={post.id} />
+          <DeleteButton id={post.id} action={deletePost} title="이 글을 지울까요?" />
         </div>
       )}
     </article>

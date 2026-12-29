@@ -13,6 +13,18 @@
 - id, board(나눔장터·오늘다녀가신분), title, body, share_status(나눔중·완료), author_id, hidden, created_at, updated_at
 - 오늘다녀가신분은 한 줄 글이라 제목 없이 body만 씁니다.
 
+**site_content** (줄 하나뿐)
+- 홈 인사말, 단체소개 글, 주소, 전화, 운영시간, 후원 계좌, 개인정보 처리방침. 빈 글은 화면에 "준비 중"으로 나옵니다.
+
+**businesses** (7개 사업)
+- id(주소에 쓰는 이름), name, summary(한 줄 소개), body(자세한 소개). 이름과 순서는 화면에서 고칠 수 없습니다.
+
+**notices** (알립니다): category(공지·행사·소식), title, body, pinned(중요 공지)
+
+**programs**: business_id, title, schedule, place, target. 최근 3개가 홈에 나옵니다. 모집중·마감 표시는 두지 않습니다.
+
+**resources** (자료실 목록): title, description, file_path, file_name, file_size. 파일은 저장소의 `archive` 버킷(공개, 20MB까지)에 있습니다.
+
 비밀번호는 Supabase Auth가 암호화해 보관하고 우리 표에는 저장하지 않습니다.
 
 ## 누가 무엇을 할 수 있나
@@ -23,11 +35,14 @@
 | 글 수정 | X | X | O | X (자기 글만) |
 | 글 삭제 | X | X | O | O |
 | 이름·연락처 보기 | X | 본인 것만 | - | O |
-| 상태·권한 바꾸기 | X | X | X | O |
+| 글 숨기기 | X | X | X | O |
+| 회원 정지와 해제 | X | X | X | O (자기 자신은 X) |
+| 관리자 지정 | X | X | X | X (Supabase 관리 화면에서만) |
+| 사이트 내용, 사업, 공지, 프로그램, 자료 고치기 | X | X | - | O |
 
 대기 또는 정지 상태인 회원은 읽기만 합니다.
 가입하면 상태는 바로 "승인"입니다. 승인제로 바꾸려면 `members.status`의 기본값을 `pending`으로 바꿉니다.
-운영자 화면이 생기기 전까지 정지, 숨김, 운영자 지정은 Supabase 관리 화면에서 합니다.
+정지와 숨김은 관리자 화면(`/admin`)에서 합니다. 관리자 지정은 사고를 막기 위해 Supabase 관리 화면에서만 합니다.
 
 ## 만들 때 지킬 것
 - 모든 표에 RLS를 켭니다. 규칙이 없으면 접근할 수 없는 상태가 기본입니다.

@@ -8,11 +8,12 @@ export type Post = {
   body: string;
   share_status: "open" | "done" | null;
   author_id: string;
+  hidden: boolean;
   created_at: string;
   updated_at: string;
   profiles: { nickname: string } | null;
 };
-const columns = "id, board, title, body, share_status, author_id, created_at, updated_at, profiles(nickname)";
+export const postColumns = "id, board, title, body, share_status, author_id, hidden, created_at, updated_at, profiles(nickname)";
 export const PAGE_SIZE = 12;
 
 export async function listPosts(board: Board, page: number) {
@@ -20,7 +21,7 @@ export async function listPosts(board: Board, page: number) {
   const from = (page - 1) * PAGE_SIZE;
   // 다음 쪽이 있는지 알기 위해 한 건 더 읽는다
   const { data, error } = await supabase
-    .from("posts").select(columns).eq("board", board)
+    .from("posts").select(postColumns).eq("board", board).eq("hidden", false)
     .order("created_at", { ascending: false }).order("id", { ascending: false })
     .range(from, from + PAGE_SIZE);
   if (error) throw new Error(`글 목록을 읽지 못함: ${error.message}`);
@@ -32,7 +33,7 @@ export async function listPosts(board: Board, page: number) {
 export async function latestPosts(): Promise<Post[] | null> {
   const supabase = await createClient();
   const { data, error } = await supabase
-    .from("posts").select(columns).order("created_at", { ascending: false }).limit(3);
+    .from("posts").select(postColumns).eq("hidden", false).order("created_at", { ascending: false }).limit(3);
   if (error) { console.error("새 글을 읽지 못함", error.message); return null; }
   return data as unknown as Post[];
 }
@@ -40,7 +41,7 @@ export async function latestPosts(): Promise<Post[] | null> {
 export async function getPost(id: string): Promise<Post | null> {
   if (!/^\d{1,15}$/.test(id)) return null;
   const supabase = await createClient();
-  const { data, error } = await supabase.from("posts").select(columns).eq("id", Number(id)).maybeSingle();
+  const { data, error } = await supabase.from("posts").select(postColumns).eq("id", Number(id)).maybeSingle();
   if (error) throw new Error(`글을 읽지 못함: ${error.message}`);
   return data as unknown as Post | null;
 }

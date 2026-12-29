@@ -1,12 +1,5 @@
-export const site = {
-  name: "서구민중의집",
-  address: "인천시 서해구 석남로66, 1층",
-  phone: "032-573-2341",
-  bank: "신한",
-  account: "100-029-345729",
-  accountHolder: "서구민중의집",
-};
-export const mapUrl = `https://map.kakao.com/?q=${encodeURIComponent("인천 서해구 석남로 66")}`;
+/** 사이트 이름. 주소, 전화, 계좌처럼 관리자가 고치는 값은 lib/content.ts가 데이터베이스에서 읽는다. */
+export const siteName = "서구민중의집";
 
 export const nav = [
   { href: "/", label: "홈" },
@@ -25,3 +18,6 @@ export const boards = {
 } as const;
 export type Board = keyof typeof boards;
 export const toBoard = (v: unknown): Board => (v === "visit" ? "visit" : "market");
+
+export const noticeCategories = { notice: "공지", event: "행사", news: "소식" } as const;
+export type NoticeCategory = keyof typeof noticeCategories;

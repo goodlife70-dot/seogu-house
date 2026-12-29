@@ -8,6 +8,7 @@ export function Badges({ post, board }: { post: Post; board?: boolean }) {
       {board && <span className="badge">{boards[post.board].label}</span>}
       {post.share_status === "open" && <span className="badge orange">나눔중</span>}
       {post.share_status === "done" && <span className="badge gray">완료</span>}
+      {post.hidden && <span className="badge gray">숨긴 글</span>}
       {isNew(post.created_at) && <span className="badge new">새 글</span>}
     </span>
   );
