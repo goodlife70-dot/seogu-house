@@ -47,6 +47,7 @@ test("홈과 단체소개: 메뉴로 오가고, 정해지지 않은 내용은 �
   await page.getByRole("button", { name: "메뉴" }).click();
   await page.locator("#menu-panel").getByRole("link", { name: "단체소개" }).click();
   await expect(page.getByRole("heading", { name: "단체소개" })).toBeVisible();
+  await expect(page.getByText("민중의 집은 주민-노동자가 생활연대의 주체가 되는 공동체 공간입니다.")).toBeVisible();
   await expect(page.locator(".tabs a")).toHaveCount(5);
   await page.setViewportSize({ width: 1280, height: 800 });
   const menu = page.getByRole("navigation", { name: "주 메뉴" });

@@ -10,6 +10,3 @@ export const mainNotice: Notice | null = null;
 
 // 예: { business: "동네사랑방", title: "프로그램 이름", when: "1월 14일 (목) 오후 2시", target: "누구나" }
 export const programs: Program[] = [];
-
-/** 단체소개 글을 단체가 확인하면 true로 바꾼다. 그 전에는 화면에 초안이라고 표시한다. */
-export const aboutConfirmed: boolean = false;
